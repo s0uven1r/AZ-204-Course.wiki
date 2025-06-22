@@ -11,98 +11,96 @@ Welcome to the AZ-204-Course wiki!
 
 ![AZ-204_Exam_Topic_Distribution](https://github.com/user-attachments/assets/c4c92f9b-3d27-485f-9ed9-bbb63c7541e2)
 
+# 📘 AZ-204: Developing Azure Compute & Cloud Solutions
 
-Develop Azure compute solutions (25–30%)
-Implement containerized solutions
-Create and manage container images for solutions
+---
 
-Publish an image to Azure Container Registry
+## 🖥️ Develop Azure Compute Solutions (25–30%)
 
-Run containers by using Azure Container Instances
+### 🚢 Implement Containerized Solutions
+- Create and manage container images for solutions
+- Publish an image to Azure Container Registry
+- Run containers using **Azure Container Instances**
+- Create solutions using **Azure Container Apps**
 
-Create solutions by using Azure Container Apps
+### 🌐 Implement Azure App Service Web Apps
+- Create an **Azure App Service Web App**
+- Configure and implement diagnostics and logging
+- Deploy code and containerized solutions
+- Configure settings:
+  - Transport Layer Security (TLS)
+  - API settings
+  - Service connections
+- Implement autoscaling
+- Configure deployment slots
 
-Implement Azure App Service Web Apps
-Create an Azure App Service Web App
+### ⚙️ Implement Azure Functions
+- Create and configure an **Azure Functions** app
+- Implement input and output bindings
+- Implement function triggers using:
+  - Data operations
+  - Timers
+  - Webhooks
 
-Configure and implement diagnostics and logging
+---
 
-Deploy code and containerized solutions
+## 💾 Develop for Azure Storage (15–20%)
 
-Configure settings including Transport Layer Security (TLS), API settings, and service connections
+### 🌐 Azure Cosmos DB
+- Perform operations on containers and items using the SDK
+- Set appropriate **consistency level** for operations
+- Implement **change feed** notifications
 
-Implement autoscaling
+### 📦 Azure Blob Storage
+- Set and retrieve properties and metadata
+- Perform operations on data using the appropriate SDK
+- Implement storage policies and **data lifecycle management**
 
-Configure deployment slots
+---
 
-Implement Azure Functions
-Create and configure an Azure Functions app
+## 🔐 Implement Azure Security (15–20%)
 
-Implement input and output bindings
+### 👤 User Authentication and Authorization
+- Authenticate and authorize users using **Microsoft Identity Platform**
+- Use **Microsoft Entra ID** for user and app auth
+- Create and implement **Shared Access Signatures (SAS)**
+- Interact with **Microsoft Graph**
 
-Implement function triggers by using data operations, timers, and webhooks
+### 🔐 Secure Azure Solutions
+- Secure app config data using:
+  - **Azure App Configuration**
+  - **Azure Key Vault**
+- Use keys, secrets, and certificates from **Key Vault**
+- Implement **Managed Identities** for Azure resources
 
-Develop for Azure storage (15–20%)
-Develop solutions that use Azure Cosmos DB
-Perform operations on containers and items by using the SDK
+---
 
-Set the appropriate consistency level for operations
+## 📈 Monitor and Troubleshoot Azure Solutions (5–10%)
 
-Implement change feed notifications
+### 🧠 Application Insights
+- Monitor and analyze:
+  - Metrics
+  - Logs
+  - Traces
+- Implement **web tests** and **alerts**
+- Instrument app/service to use **Application Insights**
 
-Develop solutions that use Azure Blob Storage
-Set and retrieve properties and metadata
+---
 
-Perform operations on data by using the appropriate SDK
+## 🔌 Connect to and Consume Azure and Third-party Services (20–25%)
 
-Implement storage policies and data lifecycle management
+### 🔁 Azure API Management
+- Create an **Azure API Management** instance
+- Create and document APIs
+- Configure access to APIs
+- Implement API policies
 
-Implement Azure security (15–20%)
-Implement user authentication and authorization
-Authenticate and authorize users by using the Microsoft Identity platform
+### ⚡ Event-Based Solutions
+- Implement solutions using **Azure Event Grid**
+- Implement solutions using **Azure Event Hubs**
 
-Authenticate and authorize users and apps by using Microsoft Entra ID
-
-Create and implement shared access signatures
-
-Implement solutions that interact with Microsoft Graph
-
-Implement secure Azure solutions
-Secure app configuration data by using Azure App Configuration or Azure Key Vault
-
-Develop code that uses keys, secrets, and certificates stored in Azure Key Vault
-
-Implement Managed Identities for Azure resources
-
-Monitor and troubleshoot Azure solutions (5–10%)
-Monitor and troubleshoot solutions by using Application Insights
-Monitor and analyze metrics, logs, and traces
-
-Implement Application Insights web tests and alerts
-
-Instrument an app or service to use Application Insights
-
-Connect to and consume Azure services and third-party services (20–25%)
-Implement Azure API Management
-Create an Azure API Management instance
-
-Create and document APIs
-
-Configure access to APIs
-
-Implement policies for APIs
-
-Develop event-based solutions
-Implement solutions that use Azure Event Grid
-
-Implement solutions that use Azure Event Hubs
-
-Develop message-based solutions
-Implement solutions that use Azure Service Bus
-
-Implement solutions that use Azure Queue Storage queues
-
-
-
+### 📩 Message-Based Solutions
+- Implement solutions using **Azure Service Bus**
+- Implement solutions using **Azure Queue Storage** queues
 
 
