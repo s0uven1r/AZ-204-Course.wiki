@@ -80,6 +80,7 @@
       - Good for simple, non-orchestrated workloads. 
       - No built-in auto-scaling — use Logic Apps, Functions, or scripts to trigger multiple ACI runs if needed 
       - In Azure Container Instances, a container group is immutable once deployed. You can’t add/remove containers to/from an existing group you must define all containers up front. If you need to change the group (add another image/container), you must delete and recreate the whole container group with the new definition.
+      - Linux and Windows containers cannot be mixed in the same container group
 
 * **Container restart policy**
 
@@ -92,6 +93,72 @@
 
 ### 4. Implement Azure Container Apps
 
+* **What is**: Azure Container Apps enables you to run microservices and containerized applications on a serverless platform that runs on top of Azure Kubernetes Service. 
 
+* **Features** :
+     - consumption-based pricing model
+     - Run multiple container revisions (different version of same app)
+     - Revisions are immuteable
+     - Autoscale your apps based on any KEDA(Kubernetes Event-Driven Autoscaling)-supported scale trigger
+     - Enable HTTPS ingress without having to manage other Azure infrastructure
+     - Split traffic across multiple versions of an application
+     - Run containers from any registry
+     - Can scale to zero when idle
+     - multiple apps can run in the same Container Apps Environment
+     - **Container Apps Environment**: logical boundary; runs multiple independent containerized apps that can talk to each other but are deployed/scaled separately.
+
+*  **Limitations**:
+   - Privileged containers: Azure Container Apps can't run privileged containers. If your program attempts to run a process that requires root access, the application inside the container experiences a runtime error.
+   - Operating system: Linux-based (linux/amd64) container images are required.
  
+
+* **Authentication**:
+   - The authentication and authorization middleware component is a feature of the platform that runs as a sidecar container on each replica in your application.
+   -  out-of-the-box authentication with federated identity providers
+
+* **Managing Secrets**:
+   - Secrets belong to the whole Container App, not to any individual revision
+   - Container Apps doesn't support Azure Key Vault integration. Instead, enable managed identity in the container app and use the Key Vault SDK in your app to access secrets.
+   - updated or deleted secret : restart or deploy new revision
+
+Clients (Browser, API Consumer, Mobile App)
+   |
+   |  HTTPS Request (DNS: appA.contoso.io / appB.contoso.io)
+   v
+┌───────────────────────────────────────────────┐
+│          Azure Container Apps Environment     │
+│  (Shared Networking, Internal Discovery)      │
+│                                               │
+│   ┌───────────────────────────────────────┐   │
+│   │   Container App A                     │   │
+│   │ ┌─────────────┐     ┌─────────────┐   │   │
+│   │ │  Ingress    │ --> │  Container   │   │   │
+│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │
+│   │ └─────────────┘     │  ┌─────────┐ │   │   │
+│   │                     │  │ Secrets │ │   │   │
+│   │                     │  └─────────┘ │   │   │
+│   │                     └─────────────┘   │   │
+│   └───────────────────────────────────────┘   │
+│                                               │
+│   ┌───────────────────────────────────────┐   │
+│   │   Container App B                     │   │
+│   │ ┌─────────────┐     ┌─────────────┐   │   │
+│   │ │  Ingress    │ --> │  Container   │   │   │
+│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │
+│   │ └─────────────┘     │  ┌─────────┐ │   │   │
+│   │                     │  │ Secrets │ │   │   │
+│   │                     │  └─────────┘ │   │   │
+│   │                     └─────────────┘   │   │
+│   └───────────────────────────────────────┘   │
+└───────────────────────────────────────────────┘
+
+* **Distributed Application Runtime (Dapr)**
+      - You can enable Dapr sidecar per Container App — it runs alongside your app’s container
+      - These values apply to all revisions
+
+  - Dapr Features:
+      - Service invocation: Secure HTTP/gRPC calls between Container Apps.
+      - State management: Save state easily to supported stores (like Azure Cosmos DB, Redis).
+      - Pub/Sub: Publish and subscribe to messages using Dapr’s pub/sub building block.
+      - Bindings: Connect to external systems (like queues, databases, storage) using input/output bindings.
 
