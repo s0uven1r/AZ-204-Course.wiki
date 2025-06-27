@@ -23,7 +23,7 @@
        - Example: `az acr build` or `docker push`  
    - Deploy/Run container from image (... covered in next topics)
 
-### Publish an image to Azure Container Registry (ACR)
+### 2. Publish an image to Azure Container Registry (ACR)
 
 * **ACR:** a private registry for storing container images
 
