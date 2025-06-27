@@ -76,9 +76,9 @@
       - If pulling images from ACR → provide registry credentials or use Managed Identity.
       - Use RBAC for secure access
 
-* **Limits**
-      - Good for simple, non-orchestrated workloads.
-      - No built-in auto-scaling — use Logic Apps, Functions, or scripts to trigger multiple ACI runs if needed
+* **Limits**: 
+      - Good for simple, non-orchestrated workloads. 
+      - No built-in auto-scaling — use Logic Apps, Functions, or scripts to trigger multiple ACI runs if needed 
       - In Azure Container Instances, a container group is immutable once deployed. You can’t add/remove containers to/from an existing group — you must define all containers up front. If you need to change the group (add another image/container), you must delete and recreate the whole container group with the new definition.
 
 * **Container restart policy**
