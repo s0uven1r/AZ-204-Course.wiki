@@ -29,7 +29,7 @@
     - Create ACR: _az acr create_
     - Login: _az acr login_ or service principals
     - Push images: 
-        `docker tag myapp myacr.azurecr.io/myapp:latest /n
+        `docker tag myapp myacr.azurecr.io/myapp:latest \n
          docker push myacr.azurecr.io/myapp:latest`
 
 
