@@ -121,36 +121,37 @@
    - Container Apps doesn't support Azure Key Vault integration. Instead, enable managed identity in the container app and use the Key Vault SDK in your app to access secrets.
    - updated or deleted secret : restart or deploy new revision
 
-Clients (Browser, API Consumer, Mobile App)
-   |
-   |  HTTPS Request (DNS: appA.contoso.io / appB.contoso.io)
-   v
-┌───────────────────────────────────────────────┐
-│          Azure Container Apps Environment     │
-│  (Shared Networking, Internal Discovery)      │
-│                                               │
-│   ┌───────────────────────────────────────┐   │
-│   │   Container App A                     │   │
-│   │ ┌─────────────┐     ┌─────────────┐   │   │
-│   │ │  Ingress    │ --> │  Container   │   │   │
-│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │
-│   │ └─────────────┘     │  ┌─────────┐ │   │   │
-│   │                     │  │ Secrets │ │   │   │
-│   │                     │  └─────────┘ │   │   │
-│   │                     └─────────────┘   │   │
-│   └───────────────────────────────────────┘   │
-│                                               │
-│   ┌───────────────────────────────────────┐   │
-│   │   Container App B                     │   │
-│   │ ┌─────────────┐     ┌─────────────┐   │   │
-│   │ │  Ingress    │ --> │  Container   │   │   │
-│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │
-│   │ └─────────────┘     │  ┌─────────┐ │   │   │
-│   │                     │  │ Secrets │ │   │   │
-│   │                     │  └─────────┘ │   │   │
-│   │                     └─────────────┘   │   │
-│   └───────────────────────────────────────┘   │
-└───────────────────────────────────────────────┘
+Clients (Browser, API Consumer, Mobile App)  
+   |  
+   |  HTTPS Request (DNS: appA.contoso.io / appB.contoso.io)  
+   v  
+┌───────────────────────────────────────────────┐  
+│          Azure Container Apps Environment     │  
+│  (Shared Networking, Internal Discovery)      │  
+│                                               │  
+│   ┌───────────────────────────────────────┐   │  
+│   │   Container App A                     │   │  
+│   │ ┌─────────────┐     ┌─────────────┐   │   │  
+│   │ │  Ingress    │ --> │  Container   │   │   │  
+│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │  
+│   │ └─────────────┘     │  ┌─────────┐ │   │   │  
+│   │                     │  │ Secrets │ │   │   │  
+│   │                     │  └─────────┘ │   │   │  
+│   │                     └─────────────┘   │   │  
+│   └───────────────────────────────────────┘   │  
+│                                               │  
+│   ┌───────────────────────────────────────┐   │  
+│   │   Container App B                     │   │  
+│   │ ┌─────────────┐     ┌─────────────┐   │   │  
+│   │ │  Ingress    │ --> │  Container   │   │   │  
+│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │  
+│   │ └─────────────┘     │  ┌─────────┐ │   │   │  
+│   │                     │  │ Secrets │ │   │   │  
+│   │                     │  └─────────┘ │   │   │  
+│   │                     └─────────────┘   │   │  
+│   └───────────────────────────────────────┘   │  
+└───────────────────────────────────────────────┘  
+
 
 * **Distributed Application Runtime (Dapr)**
       - You can enable Dapr sidecar per Container App — it runs alongside your app’s container
