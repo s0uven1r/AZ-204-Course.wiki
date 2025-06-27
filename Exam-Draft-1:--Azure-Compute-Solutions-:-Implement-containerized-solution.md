@@ -78,15 +78,17 @@
       - No built-in auto-scaling — use Logic Apps, Functions, or scripts to trigger multiple ACI runs if needed
 
 * **Container restart policy**
- | Value         | Behavior                                                                                                 |
+
+| Value         | Behavior                                                                                                 |
 | ------------- | -------------------------------------------------------------------------------------------------------- |
 | **Always**    | Restart the container **whenever it stops**, even if it exits normally. (Default for long-running apps.) |
 | **OnFailure** | Restart **only if the container exits with a non-zero exit code** (i.e., error).                         |
 | **Never**     | **Never restart**, no matter how the container stops. Good for **one-time jobs** or batch tasks.         |
 
+
 * **Azure Container Instances are stateless** : To persist state beyond the lifetime of the container, you must mount a volume from an external store
 
-Q/A:
+* **Q/A:**
 1. If you want to mount multiple volumes : use Azure Resource Manager template or YAML file
 2. 
 
