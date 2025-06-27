@@ -90,6 +90,8 @@
 | **Never**     | **Never restart**, no matter how the container stops. Good for **one-time jobs** or batch tasks.         |
 
 
+### 4. Implement Azure Container Apps
+
 
  
 
