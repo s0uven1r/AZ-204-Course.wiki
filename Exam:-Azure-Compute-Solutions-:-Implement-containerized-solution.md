@@ -121,36 +121,8 @@
    - Container Apps doesn't support Azure Key Vault integration. Instead, enable managed identity in the container app and use the Key Vault SDK in your app to access secrets.
    - updated or deleted secret : restart or deploy new revision
 
-Clients (Browser, API Consumer, Mobile App)  
-   |  
-   |  HTTPS Request (DNS: appA.contoso.io / appB.contoso.io)  
-   v  
-┌───────────────────────────────────────────────┐  
-│          Azure Container Apps Environment     │  
-│  (Shared Networking, Internal Discovery)      │  
-│                                               │  
-│   ┌───────────────────────────────────────┐   │  
-│   │   Container App A                     │   │  
-│   │ ┌─────────────┐     ┌─────────────┐   │   │  
-│   │ │  Ingress    │ --> │  Container   │   │   │  
-│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │  
-│   │ └─────────────┘     │  ┌─────────┐ │   │   │  
-│   │                     │  │ Secrets │ │   │   │  
-│   │                     │  └─────────┘ │   │   │  
-│   │                     └─────────────┘   │   │  
-│   └───────────────────────────────────────┘   │  
-│                                               │  
-│   ┌───────────────────────────────────────┐   │  
-│   │   Container App B                     │   │  
-│   │ ┌─────────────┐     ┌─────────────┐   │   │  
-│   │ │  Ingress    │ --> │  Container   │   │   │  
-│   │ │ (Public FQDN)│    │  (Runs Code) │   │   │  
-│   │ └─────────────┘     │  ┌─────────┐ │   │   │  
-│   │                     │  │ Secrets │ │   │   │  
-│   │                     │  └─────────┘ │   │   │  
-│   │                     └─────────────┘   │   │  
-│   └───────────────────────────────────────┘   │  
-└───────────────────────────────────────────────┘  
+![image](https://github.com/user-attachments/assets/e5d2404c-80dc-4676-8aac-cae21fb6779b)
+
 
 
 * **Distributed Application Runtime (Dapr)**
