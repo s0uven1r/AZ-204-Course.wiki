@@ -56,3 +56,37 @@
        az acr run --registry myContainerRegistry \
        --cmd '$Registry/sample/hello-world:v1' /dev/null
        ```
+
+### 3. Run containers by using Azure Container Instance (ACI)
+
+* **ACI** : Serverless way to run containers directly in Azure, no orchestration overhead, no VM , pay-as-you-go
+
+* **Container Groups**: 
+      - top level resource in ACI, collection of containers running on same host machine
+      - containers share lifecycle, resources, local network, and storage volumes
+      - a single public IP address, with one or more exposed port
+      - **storage**: map volumes into specific paths within the individual containers in a group (e.g: azure file share, secret)
+* *Deployment*
+       - Resource Manager template:  recommended for more Azure service resources when you deploy the container instances.
+       - YAML file : recommended for only container instances.
+* **Authentication**:
+       - If pulling images from ACR → provide registry credentials or use Managed Identity.
+       - Use RBAC for secure access
+
+* **Limits**
+      - Good for simple, non-orchestrated workloads.
+      - No built-in auto-scaling — use Logic Apps, Functions, or scripts to trigger multiple ACI runs if needed
+
+* **Container restart policy**
+ | Value         | Behavior                                                                                                 |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| **Always**    | Restart the container **whenever it stops**, even if it exits normally. (Default for long-running apps.) |
+| **OnFailure** | Restart **only if the container exits with a non-zero exit code** (i.e., error).                         |
+| **Never**     | **Never restart**, no matter how the container stops. Good for **one-time jobs** or batch tasks.         |
+
+* **Azure Container Instances are stateless** : To persist state beyond the lifetime of the container, you must mount a volume from an external store
+
+Q/A:
+1. If you want to mount multiple volumes : use Azure Resource Manager template or YAML file
+2. 
+
