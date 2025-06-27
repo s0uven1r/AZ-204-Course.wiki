@@ -67,11 +67,11 @@
       - a single public IP address, with one or more exposed port
       - **storage**: map volumes into specific paths within the individual containers in a group (e.g: azure file share, secret)
 * *Deployment*
-       - Resource Manager template:  recommended for more Azure service resources when you deploy the container instances.
-       - YAML file : recommended for only container instances.
+      - Resource Manager template:  recommended for more Azure service resources when you deploy the container instances.
+      - YAML file : recommended for only container instances.
 * **Authentication**:
-       - If pulling images from ACR → provide registry credentials or use Managed Identity.
-       - Use RBAC for secure access
+      - If pulling images from ACR → provide registry credentials or use Managed Identity.
+      - Use RBAC for secure access
 
 * **Limits**
       - Good for simple, non-orchestrated workloads.
