@@ -1,12 +1,12 @@
 # Implement containerized solution
 
 ## Topics to Cover for Exam:
-* • Create and manage container images for solutions  
-* • Publish an image to Azure Container Registry  
-* • Run containers by using Azure Container Instances  
-* • Create solutions by using Azure Container Apps  
+* 1. Create and manage container images for solutions  
+* 2. Publish an image to Azure Container Registry  
+* 3. Run containers by using Azure Container Instances  
+* 4. Create solutions by using Azure Container Apps  
 
-### Create and manage container images for solutions
+### 1. Create and manage container images for solutions
 * **Container Image:**  
       A blueprint — it defines what the container will look like when it runs. It has code, runtime, libraries, environment variables, and configuration files.
 
